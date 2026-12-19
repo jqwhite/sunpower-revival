@@ -1,0 +1,22 @@
+[Unit]
+Description=Local SunPower PVS6 read-only exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=sunpower-revival
+StateDirectoryMode=0700
+EnvironmentFile=/etc/sunpower-revival/exporter.env
+ExecStart=/usr/bin/python3 -B /opt/sunpower-revival/pvs.py serve
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

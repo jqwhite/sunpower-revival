@@ -1,0 +1,52 @@
+services:
+  demo:
+    profiles: [demo]
+    image: python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+    user: "65534:65534"
+    read_only: true
+    volumes:
+      - ./pvs.py:/app/pvs.py:ro
+      - ./examples:/app/examples:ro
+    command: ["python", "-B", "/app/pvs.py", "serve", "--demo", "--listen", "0.0.0.0"]
+    restart: unless-stopped
+
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.158.0@sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af
+    command: ["-storageDataPath=/storage", "-retentionPeriod=12M"]
+    volumes:
+      - history:/storage
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    depends_on: [victoriametrics]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ${TARGET_FILE:?use stack.py}:/etc/prometheus/targets.json:ro
+      - recent:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+    depends_on: [prometheus, victoriametrics]
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${SOLAR_ADMIN_PASSWORD:?use stack.py}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    volumes:
+      - ./deploy/grafana/provisioning/datasources/solar.yml:/etc/grafana/provisioning/datasources/solar.yml:ro
+      - ./deploy/grafana/provisioning/dashboards/solar.yml:/etc/grafana/provisioning/dashboards/solar.yml:ro
+      - ./deploy/grafana/dashboards:/etc/grafana/solar-dashboards:ro
+      - grafana:/var/lib/grafana
+    restart: unless-stopped
+
+volumes:
+  history:
+  recent:
+  grafana:

@@ -1,0 +1,14 @@
+{
+  "devices": [
+    {"DEVICE_TYPE":"PVS","SERIAL":"DEMO-PVS","STATE":"working"},
+    {"DEVICE_TYPE":"Inverter","TYPE":"SOLARBRIDGE","MODEL":"AC_Module_Type_D","SERIAL":"DEMO-01","STATE":"working","demo_age":30,"p_3phsum_kw":"0.245","ltea_3phsum_kwh":"701.52","t_htsnk_degc":"39.2","v_mppt1_v":"48.3","i_mppt1_a":"5.22","freq_hz":"60.01","i_3phsum_a":"1.02"},
+    {"DEVICE_TYPE":"Inverter","TYPE":"SOLARBRIDGE","MODEL":"AC_Module_Type_C","SERIAL":"DEMO-02","STATE":"Working","demo_age":90,"p_3phsum_kw":0.18,"ltea_3phsum_kwh":"503.4","t_htsnk_degc":"35.1"},
+    {"DEVICE_TYPE":"Inverter","TYPE":"SOLARBRIDGE","MODEL":"AC_Module_Type_D","SERIAL":"DEMO-03","STATE":"working","demo_age":35,"p_3phsum_kw":"0.0"},
+    {"DEVICE_TYPE":"Inverter","TYPE":"SOLARBRIDGE","MODEL":"AC_Module_Type_D","SERIAL":"DEMO-04","STATE":"working","demo_age":1200,"p_3phsum_kw":"0.295"},
+    {"DEVICE_TYPE":"Inverter","TYPE":"SOLARBRIDGE","MODEL":"AC_Module_Type_D","SERIAL":"DEMO-05","STATE":"error","demo_age":70,"p_3phsum_kw":"0.121"},
+    {"DEVICE_TYPE":"Inverter","TYPE":"SOLARBRIDGE","MODEL":"AC_Module_Type_D","SERIAL":"DEMO-06","STATE":"error"},
+    {"DEVICE_TYPE":"Inverter","TYPE":"SOLARBRIDGE","MODEL":"AC_Module_Type_D","SERIAL":"DEMO-07","STATE":"Discovered"},
+    {"DEVICE_TYPE":"Power Meter","TYPE":"PVS5-METER-P","SERIAL":"DEMO-P","STATE":"working","demo_age":25,"p_3phsum_kw":"0.570","net_ltea_3phsum_kwh":"1020"},
+    {"DEVICE_TYPE":"Power Meter","TYPE":"PVS5-METER-C","SERIAL":"DEMO-C","STATE":"working","demo_age":25,"p_3phsum_kw":"-0.1","pos_ltea_3phsum_kwh":"310.2","neg_ltea_3phsum_kwh":"47.2"}
+  ]
+}

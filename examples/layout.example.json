@@ -1,0 +1,8 @@
+{
+  "DEMO-01": {"module_id":"E01","layout_order":"01","bank":"East","bank_order":"01","bank_slug":"east","bank_position":"01","breakers":"A"},
+  "DEMO-02": {"module_id":"E02","layout_order":"02","bank":"East","bank_order":"01","bank_slug":"east","bank_position":"02","breakers":"A"},
+  "DEMO-03": {"module_id":"E03","layout_order":"03","bank":"East","bank_order":"01","bank_slug":"east","bank_position":"03","breakers":"A"},
+  "DEMO-04": {"module_id":"W01","layout_order":"04","bank":"West","bank_order":"02","bank_slug":"west","bank_position":"01","breakers":"B"},
+  "DEMO-05": {"module_id":"W02","layout_order":"05","bank":"West","bank_order":"02","bank_slug":"west","bank_position":"02","breakers":"B"},
+  "DEMO-06": {"module_id":"W03","layout_order":"06","bank":"West","bank_order":"02","bank_slug":"west","bank_position":"03","breakers":"B"}
+}

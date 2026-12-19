@@ -1,0 +1,975 @@
+{
+  "uid": "sunpower-revival",
+  "title": "SunPower · Panel monitoring",
+  "description": "Local PVS6 telemetry for SolarBridge microinverters. All power plots exclude stale, missing and non-working samples.",
+  "tags": [
+    "solar",
+    "pvs6"
+  ],
+  "timezone": "browser",
+  "editable": false,
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Source",
+      "description": "DEMO is synthetic. Switch stacks before connecting equipment.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 3
+      },
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-scrape"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-scrape"
+          },
+          "refId": "A",
+          "expr": "sunpower_pvs_demo{job=\"sunpower\"}",
+          "legendFormat": "Source",
+          "range": false,
+          "instant": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "unit": "none",
+          "noValue": "No data",
+          "decimals": 0,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "LIVE",
+                  "color": "green",
+                  "index": 0
+                },
+                "1": {
+                  "text": "DEMO",
+                  "color": "blue",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Exporter",
+      "description": "Can Prometheus scrape the Pi?",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 3
+      },
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-scrape"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-scrape"
+          },
+          "refId": "A",
+          "expr": "up{job=\"sunpower\"}",
+          "legendFormat": "Exporter",
+          "range": false,
+          "instant": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "unit": "none",
+          "noValue": "No data",
+          "decimals": 0,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "DOWN",
+                  "color": "red",
+                  "index": 0
+                },
+                "1": {
+                  "text": "UP",
+                  "color": "green",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "title": "PVS6",
+      "description": "Did the Pi read a recognized inventory within 75 seconds?",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 3
+      },
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-scrape"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-scrape"
+          },
+          "refId": "A",
+          "expr": "sunpower_pvs_up{job=\"sunpower\"}",
+          "legendFormat": "PVS6",
+          "range": false,
+          "instant": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "unit": "none",
+          "noValue": "No data",
+          "decimals": 0,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "FAILED",
+                  "color": "red",
+                  "index": 0
+                },
+                "1": {
+                  "text": "OK",
+                  "color": "green",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Configured",
+      "description": "Inverters in the inventory, excluding discovered-only entries.",
+      "gridPos": {
+        "x": 0,
+        "y": 3,
+        "w": 8,
+        "h": 4
+      },
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-scrape"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-scrape"
+          },
+          "refId": "A",
+          "expr": "sunpower_pvs_inverters{job=\"sunpower\"} and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120)",
+          "legendFormat": "Configured",
+          "range": false,
+          "instant": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "unit": "none",
+          "noValue": "No data",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Included",
+      "description": "Working, recent reports with numeric power, including zero. Compare with Configured.",
+      "gridPos": {
+        "x": 8,
+        "y": 3,
+        "w": 8,
+        "h": 4
+      },
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-scrape"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-scrape"
+          },
+          "refId": "A",
+          "expr": "sum(sunpower_inverter_usable{job=\"sunpower\"} and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120))",
+          "legendFormat": "Included",
+          "range": false,
+          "instant": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none",
+          "noValue": "No data",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "title": "Observed power",
+      "description": "Partial sum when coverage is incomplete. No usable reports produces a gap.",
+      "gridPos": {
+        "x": 16,
+        "y": 3,
+        "w": 8,
+        "h": 4
+      },
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-scrape"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-scrape"
+          },
+          "refId": "A",
+          "expr": "sum((1000 * sunpower_inverter_power_kw{job=\"sunpower\"} and on(job, instance, serial) (sunpower_inverter_usable{job=\"sunpower\"} == 1) and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120)))",
+          "legendFormat": "Observed power",
+          "range": false,
+          "instant": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "unit": "watt",
+          "noValue": "No data",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 7,
+      "title": "Observed power and production meter",
+      "description": "Independent channels, never added. Verify CT placement before comparing readings.",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 14,
+        "h": 8
+      },
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-history"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "A",
+          "expr": "sum((1000 * sunpower_inverter_power_kw{job=\"sunpower\"} and on(job, instance, serial) (sunpower_inverter_usable{job=\"sunpower\"} == 1) and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120)))",
+          "legendFormat": "Included inverters",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "B",
+          "expr": "(1000 * sunpower_meter_power_kw{job=\"sunpower\",type=~\".*-METER-P\"} and on(job,instance,serial) (sunpower_meter_usable{job=\"sunpower\"} == 1) and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120))",
+          "legendFormat": "Production CT",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "axisLabel": ""
+          },
+          "unit": "watt",
+          "noValue": "No data"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Reporting coverage",
+      "description": "Freshness depends on DATATIME. Working alone does not guarantee usable power.",
+      "gridPos": {
+        "x": 14,
+        "y": 7,
+        "w": 10,
+        "h": 8
+      },
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-history"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "A",
+          "expr": "sunpower_pvs_inverters{job=\"sunpower\"} and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120)",
+          "legendFormat": "Configured",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "B",
+          "expr": "sum(sunpower_inverter_reporting_fresh{job=\"sunpower\"} and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120))",
+          "legendFormat": "Recent",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "C",
+          "expr": "sum(sunpower_inverter_usable{job=\"sunpower\"} and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120))",
+          "legendFormat": "Included",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "D",
+          "expr": "sum(sunpower_inverter_state_error{job=\"sunpower\"} and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120))",
+          "legendFormat": "Error",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "axisLabel": ""
+          },
+          "unit": "short",
+          "noValue": "No data",
+          "min": 0,
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Power by module",
+      "description": "Each line is a serial. Gaps indicate unusable telemetry.",
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 14,
+        "h": 9
+      },
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-history"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "A",
+          "expr": "(1000 * sunpower_inverter_power_kw{job=\"sunpower\"} and on(job, instance, serial) (sunpower_inverter_usable{job=\"sunpower\"} == 1) and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120))",
+          "legendFormat": "{{serial}}",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "axisLabel": ""
+          },
+          "unit": "watt",
+          "noValue": "No data"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Power by bank",
+      "description": "Add a private layout to group physical positions. Each bank sums only its reporting inverters.",
+      "gridPos": {
+        "x": 14,
+        "y": 15,
+        "w": 10,
+        "h": 9
+      },
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-history"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "A",
+          "expr": "sum by (bank) ((1000 * sunpower_inverter_power_kw{job=\"sunpower\"} and on(job, instance, serial) (sunpower_inverter_usable{job=\"sunpower\"} == 1) and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120)))",
+          "legendFormat": "{{bank}}",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "axisLabel": ""
+          },
+          "unit": "watt",
+          "noValue": "No data"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "title": "Module status",
+      "description": "Missing means no numeric power. Check state means the PVS did not report Working. Check time means a stale, absent, or future timestamp.",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 10
+      },
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-scrape"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-scrape"
+          },
+          "refId": "A",
+          "expr": "(sunpower_inverter_has_telemetry{job=\"sunpower\"} + sunpower_inverter_has_telemetry{job=\"sunpower\"} * sunpower_inverter_state_working{job=\"sunpower\"} * (1 + sunpower_inverter_reporting_fresh{job=\"sunpower\"})) and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120)",
+          "legendFormat": "{{module_id}}",
+          "range": false,
+          "instant": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Missing",
+                  "color": "purple",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Check state",
+                  "color": "red",
+                  "index": 1
+                },
+                "2": {
+                  "text": "Check time",
+                  "color": "orange",
+                  "index": 2
+                },
+                "3": {
+                  "text": "Included",
+                  "color": "green",
+                  "index": 3
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "background",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": false
+      }
+    },
+    {
+      "id": 14,
+      "title": "Included power by module",
+      "description": "Only modules that pass all three checks appear. A measured zero is still included. Labels default to serial numbers unless a layout supplies module IDs.",
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 24,
+        "h": 9
+      },
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-scrape"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-scrape"
+          },
+          "refId": "A",
+          "expr": "(1000 * sunpower_inverter_power_kw{job=\"sunpower\"} and on(job, instance, serial) (sunpower_inverter_usable{job=\"sunpower\"} == 1) and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120))",
+          "legendFormat": "{{module_id}}",
+          "range": false,
+          "instant": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "watt",
+          "noValue": "No data",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": false
+      }
+    },
+    {
+      "id": 12,
+      "title": "Time since last report",
+      "description": "Age is evaluated at scrape time in UTC. A future timestamp indicates clock skew. Missing timestamps have no line.",
+      "gridPos": {
+        "x": 0,
+        "y": 43,
+        "w": 14,
+        "h": 8
+      },
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-history"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "A",
+          "expr": "sunpower_inverter_report_age_seconds{job=\"sunpower\"} and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120)",
+          "legendFormat": "{{serial}}",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "axisLabel": ""
+          },
+          "unit": "s",
+          "noValue": "No data"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "title": "Meter power",
+      "description": "Signed power as returned by the gateway. Confirm each CT’s role and polarity before interpreting import or export.",
+      "gridPos": {
+        "x": 14,
+        "y": 43,
+        "w": 10,
+        "h": 8
+      },
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "solar-history"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "solar-history"
+          },
+          "refId": "A",
+          "expr": "(1000 * sunpower_meter_power_kw{job=\"sunpower\"} and on(job,instance,serial) (sunpower_meter_usable{job=\"sunpower\"} == 1) and on(job, instance) (up{job=\"sunpower\"} == 1) and on(job, instance) (sunpower_pvs_up{job=\"sunpower\"} == 1) and on(job, instance) ((time() - sunpower_pvs_last_poll_timestamp_seconds{job=\"sunpower\"}) < 120))",
+          "legendFormat": "{{type}}",
+          "range": true,
+          "instant": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "axisLabel": ""
+          },
+          "unit": "watt",
+          "noValue": "No data"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    }
+  ]
+}

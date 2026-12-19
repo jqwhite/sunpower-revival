@@ -1,0 +1,27 @@
+name: Test the public workflow
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate live configuration with a placeholder LAN target
+        run: python3 stack.py live config 192.168.1.10
+      - name: Start the synthetic stack and check every dashboard query
+        run: python3 stack.py demo up
+      - name: Validate Prometheus configuration and metric exposition
+        run: |
+          docker compose version
+          container=$(docker ps -q --filter label=com.docker.compose.project=sunpower-demo --filter label=com.docker.compose.service=prometheus)
+          docker exec "$container" promtool check config /etc/prometheus/prometheus.yml
+          python3 pvs.py probe --demo | docker exec -i "$container" promtool check metrics
+      - name: Stop demo services
+        if: always()
+        run: python3 stack.py demo down
